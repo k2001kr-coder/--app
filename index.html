@@ -3,306 +3,330 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>매일성경</title>
-
-  <!-- PWA: iOS 홈화면 앱처럼 동작 -->
+  <title>채플 홈</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="매일성경" />
+  <meta name="apple-mobile-web-app-title" content="채플 홈" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#1a0a00" />
-
-  <!-- PWA Manifest -->
+  <meta name="theme-color" content="#0a1628" />
   <link rel="manifest" href="manifest.json" />
-
-  <!-- 아이콘 (iOS용 Apple Touch Icon) -->
   <link rel="apple-touch-icon" href="icon-180.png" />
-  <link rel="apple-touch-icon" sizes="152x152" href="icon-152.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
   <link rel="icon" type="image/png" href="icon-180.png" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Cinzel:wght@400;700&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;900&family=Cinzel:wght@600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --gold: #c9a84c;
-      --gold-light: #e8d08a;
-      --cream: #f5efe0;
-      --dark: #1a0a00;
-      --dark2: #2d1800;
-      --mid: #5c3a1e;
+      --bg:      #080f1e;
+      --card:    #111e38;
+      --card-h:  #172848;
+      --blue:    #4a9eff;
+      --accent:  #7ec8ff;
+      --text:    #e8f2ff;
+      --sub:     rgba(180,210,255,0.55);
+      --border:  rgba(74,158,255,0.18);
+      --gold:    #f0c060;
+      --green:   #4ade80;
+      --red:     #f87171;
+      --purple:  #a78bfa;
+      --teal:    #2dd4bf;
+      --sky:     #38bdf8;
     }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html, body {
-      height: 100%;
-      width: 100%;
-      overflow: hidden;
-      background: var(--dark);
-      font-family: 'Noto Serif KR', serif;
-    }
-
+    * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    html { min-height:100%; background:var(--bg); }
     body {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100dvh;
-      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-      position: relative;
-    }
-
-    /* 배경 텍스처 */
-    .bg {
-      position: fixed;
-      inset: 0;
+      min-height:100dvh;
+      font-family:'Noto Sans KR', sans-serif;
+      color:var(--text);
+      padding:
+        calc(env(safe-area-inset-top) + 12px)
+        env(safe-area-inset-right)
+        calc(env(safe-area-inset-bottom) + 20px)
+        env(safe-area-inset-left);
       background:
-        radial-gradient(ellipse at 30% 20%, rgba(201,168,76,0.12) 0%, transparent 60%),
-        radial-gradient(ellipse at 70% 80%, rgba(92,58,30,0.3) 0%, transparent 60%),
-        linear-gradient(160deg, #1a0a00 0%, #2d1800 50%, #1a0a00 100%);
-      z-index: 0;
+        radial-gradient(ellipse at 20% 0%, rgba(37,99,176,0.35) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 100%, rgba(13,24,48,0.8) 0%, transparent 60%),
+        var(--bg);
     }
 
-    .noise {
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      opacity: 0.5;
-      z-index: 0;
-      pointer-events: none;
+    header {
+      text-align:center;
+      padding:22px 20px 18px;
+      animation:fadeDown .6s ease both;
+    }
+    @keyframes fadeDown {
+      from{opacity:0;transform:translateY(-14px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    .logo { display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:5px; }
+    .logo svg { width:26px; height:26px; filter:drop-shadow(0 0 8px rgba(74,158,255,0.8)); }
+    header h1 { font-family:'Cinzel',serif; font-size:20px; font-weight:600; letter-spacing:3px; color:var(--accent); }
+    header p { font-size:11px; color:var(--sub); letter-spacing:2px; margin-top:3px; }
+    .divider { width:50px; height:1px; background:linear-gradient(to right,transparent,var(--blue),transparent); margin:12px auto 0; }
+
+    .grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      padding:0 14px;
+      max-width:480px;
+      margin:0 auto;
     }
 
-    .container {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0;
-      text-align: center;
-      padding: 40px 32px;
-      animation: fadeUp 1s ease both;
+    .card {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      padding:22px 14px 18px;
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:20px;
+      text-decoration:none;
+      color:var(--text);
+      position:relative;
+      overflow:hidden;
+      transition:transform .15s ease, background .15s ease;
+      animation:fadeUp .55s ease both;
     }
+    .card::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      background:radial-gradient(circle at 50% 0%, rgba(74,158,255,0.08), transparent 65%);
+      pointer-events:none;
+    }
+    .card:active { transform:scale(0.94); background:var(--card-h); }
+
+    .card:nth-child(1){animation-delay:.05s}
+    .card:nth-child(2){animation-delay:.10s}
+    .card:nth-child(3){animation-delay:.15s}
+    .card:nth-child(4){animation-delay:.20s}
+    .card:nth-child(5){animation-delay:.25s}
+    .card:nth-child(6){animation-delay:.30s}
+    .card:nth-child(7){animation-delay:.35s}
+    .card:nth-child(8){animation-delay:.40s}
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from{opacity:0;transform:translateY(18px)}
+      to{opacity:1;transform:translateY(0)}
     }
 
-    /* 십자가 아이콘 */
-    .cross-wrap {
-      margin-bottom: 28px;
-      animation: glow 3s ease-in-out infinite alternate;
+    .icon-wrap {
+      width:68px; height:68px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-shrink:0;
     }
+    .icon-wrap svg { width:32px; height:32px; }
 
-    @keyframes glow {
-      from { filter: drop-shadow(0 0 8px rgba(201,168,76,0.4)); }
-      to   { filter: drop-shadow(0 0 24px rgba(201,168,76,0.9)); }
-    }
+    .c1 .icon-wrap { background:linear-gradient(145deg,#1a3a6e,#0f2347); box-shadow:0 4px 18px rgba(74,158,255,0.35); }
+    .c2 .icon-wrap { background:linear-gradient(145deg,#1a4a3a,#0d2b22); box-shadow:0 4px 18px rgba(74,222,128,0.30); }
+    .c3 .icon-wrap { background:linear-gradient(145deg,#3a2e10,#221a07); box-shadow:0 4px 18px rgba(240,192,96,0.35); }
+    .c4 .icon-wrap { background:linear-gradient(145deg,#1a1a4a,#0d0d2b); box-shadow:0 4px 18px rgba(167,139,250,0.35); }
+    .c5 .icon-wrap { background:linear-gradient(145deg,#3a1a1a,#2b0d0d); box-shadow:0 4px 18px rgba(248,113,113,0.30); }
+    .c6 .icon-wrap { background:linear-gradient(145deg,#0f2e2e,#071e1e); box-shadow:0 4px 18px rgba(45,212,191,0.30); }
+    .c7 .icon-wrap { background:linear-gradient(145deg,#2a1a3a,#1a0d28); box-shadow:0 4px 18px rgba(192,132,252,0.30); }
+    .c8 .icon-wrap { background:linear-gradient(145deg,#0f2233,#071522); box-shadow:0 4px 18px rgba(56,189,248,0.30); }
 
-    .cross-wrap svg {
-      width: 72px;
-      height: 72px;
-    }
+    .card-title { font-size:13.5px; font-weight:700; line-height:1.35; text-align:center; color:var(--text); margin-bottom:3px; word-break:keep-all; }
+    .card-sub   { font-size:10px; color:var(--sub); text-align:center; letter-spacing:.3px; word-break:keep-all; line-height:1.4; }
 
-    /* 날짜 */
-    .date-label {
-      font-family: 'Cinzel', serif;
-      font-size: 12px;
-      letter-spacing: 4px;
-      color: var(--gold);
-      text-transform: uppercase;
-      margin-bottom: 12px;
-      opacity: 0.8;
+    .badge {
+      position:absolute; top:10px; right:10px;
+      font-size:8.5px; letter-spacing:.8px; padding:2px 6px;
+      border-radius:20px; font-weight:700;
     }
+    .b-blue   { background:rgba(74,158,255,0.18);  color:var(--accent); }
+    .b-green  { background:rgba(74,222,128,0.15);  color:var(--green); }
+    .b-gold   { background:rgba(240,192,96,0.15);  color:var(--gold); }
+    .b-purple { background:rgba(167,139,250,0.15); color:var(--purple); }
+    .b-red    { background:rgba(248,113,113,0.15); color:var(--red); }
+    .b-teal   { background:rgba(45,212,191,0.15);  color:var(--teal); }
+    .b-sky    { background:rgba(56,189,248,0.15);  color:var(--sky); }
 
-    /* 제목 */
-    h1 {
-      font-family: 'Noto Serif KR', serif;
-      font-size: 42px;
-      font-weight: 900;
-      color: var(--cream);
-      line-height: 1.1;
-      letter-spacing: -1px;
-      margin-bottom: 8px;
-    }
-
-    h1 span {
-      color: var(--gold);
-    }
-
-    .subtitle {
-      font-size: 14px;
-      color: rgba(245,239,224,0.5);
-      letter-spacing: 2px;
-      margin-bottom: 48px;
-    }
-
-    /* 구분선 */
-    .divider {
-      width: 120px;
-      height: 1px;
-      background: linear-gradient(to right, transparent, var(--gold), transparent);
-      margin-bottom: 48px;
-    }
-
-    /* 말씀 인용 */
-    .verse {
-      font-size: 15px;
-      color: var(--cream);
-      opacity: 0.75;
-      line-height: 1.9;
-      max-width: 300px;
-      margin-bottom: 8px;
-      font-style: italic;
-    }
-
-    .verse-ref {
-      font-size: 12px;
-      color: var(--gold);
-      letter-spacing: 2px;
-      margin-bottom: 52px;
-    }
-
-    /* 버튼 */
-    .btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 20px 48px;
-      background: linear-gradient(135deg, var(--gold) 0%, #a8782a 100%);
-      color: var(--dark);
-      font-family: 'Noto Serif KR', serif;
-      font-size: 17px;
-      font-weight: 700;
-      text-decoration: none;
-      border-radius: 60px;
-      border: none;
-      cursor: pointer;
-      box-shadow:
-        0 4px 24px rgba(201,168,76,0.4),
-        0 1px 0 rgba(255,255,255,0.2) inset;
-      transition: all 0.2s ease;
-      letter-spacing: 0.5px;
-      width: 100%;
-      max-width: 300px;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .btn:active {
-      transform: scale(0.96);
-      box-shadow: 0 2px 12px rgba(201,168,76,0.3);
-    }
-
-    .btn svg {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-    }
-
-    /* 하단 힌트 */
-    .hint {
-      position: fixed;
-      bottom: calc(env(safe-area-inset-bottom) + 24px);
-      font-size: 11px;
-      color: rgba(245,239,224,0.25);
-      letter-spacing: 1px;
-      z-index: 1;
-    }
-
-    /* 카운트다운 (자동 이동) */
-    .countdown {
-      font-size: 12px;
-      color: rgba(201,168,76,0.5);
-      margin-top: 20px;
-      letter-spacing: 1px;
-      min-height: 18px;
-    }
+    footer { text-align:center; padding:22px 20px 6px; font-size:10.5px; color:rgba(180,210,255,0.2); letter-spacing:1.5px; }
   </style>
 </head>
 <body>
-  <div class="bg"></div>
-  <div class="noise"></div>
 
-  <div class="container">
-    <!-- 십자가 -->
-    <div class="cross-wrap">
-      <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- 빛 -->
-        <circle cx="36" cy="36" r="30" fill="rgba(201,168,76,0.07)"/>
-        <!-- 십자가 -->
-        <rect x="32" y="10" width="8" height="52" rx="3" fill="url(#cg)"/>
-        <rect x="16" y="28" width="40" height="8" rx="3" fill="url(#cg)"/>
-        <defs>
-          <linearGradient id="cg" x1="36" y1="10" x2="36" y2="62" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#e8d08a"/>
-            <stop offset="1" stop-color="#c9a84c"/>
-          </linearGradient>
-        </defs>
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 26 26" fill="none">
+      <rect x="10" y="2" width="6" height="22" rx="2.5" fill="url(#lg)"/>
+      <rect x="3"  y="9" width="20" height="6"  rx="2.5" fill="url(#lg)"/>
+      <defs>
+        <linearGradient id="lg" x1="13" y1="2" x2="13" y2="24" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#7ec8ff"/>
+          <stop offset="1" stop-color="#2563b0"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <h1>CHAPEL HOME</h1>
+  </div>
+  <p>논현동 채플 · GBC Seoul</p>
+  <div class="divider"></div>
+</header>
+
+<div class="grid">
+
+  <!-- 1. 매일성경 -->
+  <a class="card c1" href="https://sum.su.or.kr:8888/bible/today">
+    <span class="badge b-blue">매일</span>
+    <div class="icon-wrap">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M4 5h10a4 4 0 0 1 4 4v17a2.5 2.5 0 0 0-2.5-2.5H4V5Z" fill="#4a9eff" opacity=".9"/>
+        <path d="M28 5H18a4 4 0 0 0-4 4v17a2.5 2.5 0 0 1 2.5-2.5H28V5Z" fill="#7ec8ff" opacity=".75"/>
+        <rect x="6"  y="10" width="6" height="1.4" rx=".7" fill="white" opacity=".5"/>
+        <rect x="6"  y="13" width="8" height="1.4" rx=".7" fill="white" opacity=".5"/>
+        <rect x="6"  y="16" width="5" height="1.4" rx=".7" fill="white" opacity=".4"/>
       </svg>
     </div>
+    <div>
+      <div class="card-title">매일성경</div>
+      <div class="card-sub">오늘의 말씀 읽기</div>
+    </div>
+  </a>
 
-    <div class="date-label" id="todayDate">오늘의 말씀</div>
-    <h1>매일<span>성경</span></h1>
-    <p class="subtitle">DAILY BIBLE READING</p>
-
-    <div class="divider"></div>
-
-    <p class="verse">
-      "주의 말씀은 내 발에 등이요<br/>내 길에 빛이니이다"
-    </p>
-    <p class="verse-ref">시편 119 : 105</p>
-
-    <a class="btn" href="https://sum.su.or.kr:8888/bible/today" id="bibleLink">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+  <!-- 2. 인터넷 성경 -->
+  <a class="card c2" href="https://www.bskorea.or.kr/bible/korbibReadpage.php">
+    <span class="badge b-green">성경</span>
+    <div class="icon-wrap">
+      <svg viewBox="0 0 32 32" fill="none">
+        <rect x="3" y="4" width="15" height="21" rx="3" fill="#4ade80" opacity=".8"/>
+        <rect x="14" y="4" width="15" height="21" rx="3" fill="#22c55e" opacity=".55"/>
+        <path d="M16 4v21" stroke="white" stroke-width="1.4" opacity=".35"/>
+        <rect x="5" y="9"  width="7" height="1.4" rx=".7" fill="white" opacity=".6"/>
+        <rect x="5" y="12" width="8" height="1.4" rx=".7" fill="white" opacity=".6"/>
+        <rect x="5" y="15" width="6" height="1.4" rx=".7" fill="white" opacity=".5"/>
+        <circle cx="23" cy="22" r="5" fill="#071e14" stroke="#4ade80" stroke-width="1.4"/>
+        <line x1="26.5" y1="25.5" x2="29" y2="28" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="23" cy="22" r="2" fill="none" stroke="#4ade80" stroke-width="1"/>
       </svg>
-      오늘의 성경 읽기
-    </a>
+    </div>
+    <div>
+      <div class="card-title">인터넷 성경</div>
+      <div class="card-sub">성경 검색·읽기</div>
+    </div>
+  </a>
 
-    <div class="countdown" id="countdown"></div>
-  </div>
+  <!-- 3. 주보 -->
+  <a class="card c3" href="https://sites.google.com/view/gbc-seoul/weekly-bulletin">
+    <span class="badge b-gold">주보</span>
+    <div class="icon-wrap">
+      <svg viewBox="0 0 32 32" fill="none">
+        <rect x="4" y="3" width="24" height="26" rx="3" fill="#f0c060" opacity=".12"/>
+        <rect x="4" y="3" width="24" height="26" rx="3" stroke="#f0c060" stroke-width="1.5"/>
+        <rect x="8" y="8"  width="16" height="2"   rx="1"  fill="#f0c060" opacity=".9"/>
+        <rect x="8" y="13" width="12" height="1.5" rx=".75" fill="#f0c060" opacity=".6"/>
+        <rect x="8" y="16" width="14" height="1.5" rx=".75" fill="#f0c060" opacity=".6"/>
+        <rect x="8" y="19" width="10" height="1.5" rx=".75" fill="#f0c060" opacity=".5"/>
+        <rect x="8" y="22" width="13" height="1.5" rx=".75" fill="#f0c060" opacity=".5"/>
+      </svg>
+    </div>
+    <div>
+      <div class="card-title">논현동 채플 주보</div>
+      <div class="card-sub">주간 주보 바로가기</div>
+    </div>
+  </a>
 
-  <p class="hint">매일 말씀으로 하루를 시작하세요</p>
+  <!-- 4. 줌 -->
+  <a class="card c4" href="https://us06web.zoom.us/j/85791670799?pwd=MkEzQ0ZRZ0w1ZjhvRlZKMGRMa09kUT09">
+    <span class="badge b-purple">ZOOM</span>
+    <div class="icon-wrap">
+      <svg viewBox="0 0 32 32" fill="none">
+        <rect x="2" y="9" width="19" height="14" rx="4" fill="#a78bfa" opacity=".85"/>
+        <path d="M21 14l9-5v14l-9-5V14Z" fill="#7c3aed" opacity=".9"/>
+        <path d="M9 16h7M12.5 13v6" stroke="white" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>
+      </svg>
+    </div>
+    <div>
+      <div class="card-title">주일 예배<br/>줌 링크</div>
+      <div class="card-sub">Zoom 예배 참여</div>
+    </div>
+  </a>
 
-  <script>
-    // 오늘 날짜 표시
-    const now = new Date();
-    const opts = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
-    document.getElementById('todayDate').textContent =
-      now.toLocaleDateString('ko-KR', opts);
+  <!-- 5. 유튜브 -->
+  <a class="card c5" href="http://tiny.cc/GBCG">
+    <span class="badge b-red">LIVE</span>
+    <div class="icon-wrap">
+      <svg viewBox="0 0 32 32" fill="none">
+        <rect x="2" y="8" width="28" height="16" rx="5" fill="#f87171" opacity=".85"/>
+        <polygon points="13,12 13,22 23,17" fill="white" opacity=".95"/>
+      </svg>
+    </div>
+    <div>
+      <div class="card-title">주일 예배<br/>유튜브</div>
+      <div class="card-sub">YouTube 예배 시청</div>
+    </div>
+  </a>
 
-    // 3초 후 자동 이동
-    let sec = 3;
-    const cd = document.getElementById('countdown');
-    const link = document.getElementById('bibleLink');
+  <!-- 6. 기도 제목 -->
+  <a class="card c6" href="http://tiny.cc/GBCprayer">
+    <span class="badge b-teal">기도</span>
+    <div class="icon-wrap">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M8 21C7 17 6 13 8 10C9 8 11 8 12 10L16 19" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M24 21C25 17 26 13 24 10C23 8 21 8 20 10L16 19" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M8 21C10 25 13 27 16 27C19 27 22 25 24 21" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <circle cx="16" cy="8" r="3" fill="#2dd4bf" opacity=".25"/>
+        <path d="M16 4V2.5M11.5 6.5l-1-1M20.5 6.5l1-1" stroke="#2dd4bf" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>
+      </svg>
+    </div>
+    <div>
+      <div class="card-title">서울교회<br/>기도 제목</div>
+      <div class="card-sub">교회 기도 제목</div>
+    </div>
+  </a>
 
-    function tick() {
-      if (sec > 0) {
-        cd.textContent = sec + '초 후 자동으로 이동합니다';
-        sec--;
-        setTimeout(tick, 1000);
-      } else {
-        cd.textContent = '이동 중...';
-        window.location.href = 'https://sum.su.or.kr:8888/bible/today';
-      }
-    }
+  <!-- 7. PLM 한국어 -->
+  <a class="card c7" href="http://tiny.cc/PLM_Korean">
+    <span class="badge b-purple">한국어</span>
+    <div class="icon-wrap">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="11" stroke="#c084fc" stroke-width="1.6" fill="none"/>
+        <ellipse cx="16" cy="16" rx="5.5" ry="11" stroke="#c084fc" stroke-width="1.3" fill="none"/>
+        <line x1="5"  y1="16" x2="27" y2="16" stroke="#c084fc" stroke-width="1.3" opacity=".55"/>
+        <line x1="7"  y1="10" x2="25" y2="10" stroke="#c084fc" stroke-width="1"   opacity=".35"/>
+        <line x1="7"  y1="22" x2="25" y2="22" stroke="#c084fc" stroke-width="1"   opacity=".35"/>
+        <text x="11" y="19" font-size="7" fill="#c084fc" font-weight="bold" font-family="sans-serif">가나</text>
+      </svg>
+    </div>
+    <div>
+      <div class="card-title">PLM<br/>우리말 번역</div>
+      <div class="card-sub">한국어 PLM</div>
+    </div>
+  </a>
 
-    // PWA로 실행될 때만 자동이동 (브라우저 탭에선 수동으로)
-    if (window.navigator.standalone) {
-      tick();
-    } else {
-      cd.textContent = '버튼을 눌러 성경을 읽으세요';
-    }
+  <!-- 8. PLM English -->
+  <a class="card c8" href="http://tiny.cc/worldwide_PLM">
+    <span class="badge b-sky">ENG</span>
+    <div class="icon-wrap">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="11" stroke="#38bdf8" stroke-width="1.6" fill="none"/>
+        <ellipse cx="16" cy="16" rx="5.5" ry="11" stroke="#38bdf8" stroke-width="1.3" fill="none"/>
+        <line x1="5"  y1="16" x2="27" y2="16" stroke="#38bdf8" stroke-width="1.3" opacity=".55"/>
+        <line x1="7"  y1="10" x2="25" y2="10" stroke="#38bdf8" stroke-width="1"   opacity=".35"/>
+        <line x1="7"  y1="22" x2="25" y2="22" stroke="#38bdf8" stroke-width="1"   opacity=".35"/>
+        <text x="10" y="19" font-size="7" fill="#38bdf8" font-weight="bold" font-family="sans-serif">ABC</text>
+      </svg>
+    </div>
+    <div>
+      <div class="card-title">PLM<br/>English</div>
+      <div class="card-sub">Worldwide PLM</div>
+    </div>
+  </a>
 
-    // Service Worker 등록 (오프라인 지원)
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
-    }
-  </script>
+</div>
+
+<footer>GBC SEOUL · 논현동 채플</footer>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+</script>
 </body>
 </html>
